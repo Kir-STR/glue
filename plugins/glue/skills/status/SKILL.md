@@ -12,7 +12,7 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/glue.mjs" status
 ```
 
 Команда возвращает JSON-объект `deliveryStatus`. Разбери его (читай только JSON) и покажи оператору:
-- `mode` (`native`/`fallback`) и `summary` / `reason`;
+- `mode` (`native` — правила доставлены; `fallback` — доставка нарушена, хук подмешивает правила в контекст; `uninitialized` — Glue в проекте не инициализирован, ничего не подмешивается) и `summary` / `reason`;
 - списки `missing` / `changed` / `drift`, если непусты;
 - покрытие по `engines` — статус каждого заявленного движка (`ok` / `missing` / `changed` / `drift`) и его `targetPath`;
 - `errors`, если есть.

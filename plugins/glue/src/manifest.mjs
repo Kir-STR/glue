@@ -9,6 +9,11 @@ export function buildManifest({ deliveryId, completedAt, engines, modules, files
   return { schemaVersion: SCHEMA_VERSION, deliveryId, completedAt, engines, modules, status: 'complete', files }
 }
 
+// Есть ли файл манифеста: отличает «Glue не инициализирован» от «манифест битый».
+export function manifestExists(projectDir) {
+  return existsSync(rel(projectDir))
+}
+
 // Сырой ридер: отсутствует → null; битый JSON → null (не crash).
 export function readManifest(projectDir) {
   const p = rel(projectDir)

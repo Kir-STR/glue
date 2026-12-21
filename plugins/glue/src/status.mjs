@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { readManifest, isUsablePrevManifest } from './manifest.mjs'
+import { readManifest, isUsablePrevManifest, manifestExists } from './manifest.mjs'
 import { hashContent } from './hash.mjs'
 import { safeTargetPath } from './paths.mjs'
 import { nativeDeliveryValid } from './gate.mjs'
@@ -24,7 +24,10 @@ export function deliveryStatus(projectDir) {
 
   const m = readManifest(projectDir)
   if (m === null) {
-    return { ...base, reason: 'missing-or-unreadable-manifest', summary: 'fallback: манифест отсутствует или нечитаем' }
+    if (!manifestExists(projectDir)) {
+      return { ...base, mode: 'uninitialized', reason: 'no-manifest', summary: 'Glue не инициализирован: манифеста нет, правила не подмешиваются' }
+    }
+    return { ...base, reason: 'unreadable-manifest', summary: 'fallback: манифест нечитаем' }
   }
   if (!isUsablePrevManifest(m)) {
     return { ...base, reason: 'unusable-manifest', summary: 'fallback: манифест не от glue либо неподдерживаемая версия' }
