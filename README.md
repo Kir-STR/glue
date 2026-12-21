@@ -23,7 +23,7 @@ Requires Node.js 22 or newer on `PATH`: the commands and the hook run the plugin
 
 ## Updating to 0.4.8
 
-In a project without `.glue/manifest.json` the `SessionStart` hook no longer injects the default rules: installing the plugin is not the same as adopting it. It shows a one-line hint instead — run `/glue:init`, or disable the plugin in that project. `/glue:status` reports such a project as `uninitialized`. Projects that ran `/glue:init` are unaffected.
+In a project without `.glue/manifest.json` the `SessionStart` hook no longer injects the default rules. It shows a one-line hint instead — run `/glue:init`, or disable the plugin in that project. `/glue:status` reports such a project as `uninitialized`. Projects that ran `/glue:init` are unaffected.
 
 ## Updating to 0.4.7
 

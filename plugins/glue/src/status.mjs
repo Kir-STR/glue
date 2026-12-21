@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { readManifest, isUsablePrevManifest, manifestExists } from './manifest.mjs'
+import { readManifest, isUsablePrevManifest } from './manifest.mjs'
 import { hashContent } from './hash.mjs'
 import { safeTargetPath } from './paths.mjs'
-import { nativeDeliveryValid } from './gate.mjs'
+import { deliveryMode } from './gate.mjs'
 import { buildTargets, engineTarget } from './plan.mjs'
 import { loadContract, loadBundle, PLUGIN_ROOT } from './bundle.mjs'
 
@@ -19,14 +19,14 @@ function diskHash(projectDir, rel) {
 
 // Read-only отчёт о состоянии доставки. Не бросает: деградирует через reason/errors.
 export function deliveryStatus(projectDir) {
-  const mode = nativeDeliveryValid(projectDir) ? 'native' : 'fallback'
+  const mode = deliveryMode(projectDir)
   const base = { mode, missing: [], changed: [], drift: [], engines: {}, errors: [] }
+  if (mode === 'uninitialized') {
+    return { ...base, reason: 'no-manifest', summary: 'Glue не инициализирован: манифеста нет, правила не подмешиваются' }
+  }
 
   const m = readManifest(projectDir)
   if (m === null) {
-    if (!manifestExists(projectDir)) {
-      return { ...base, mode: 'uninitialized', reason: 'no-manifest', summary: 'Glue не инициализирован: манифеста нет, правила не подмешиваются' }
-    }
     return { ...base, reason: 'unreadable-manifest', summary: 'fallback: манифест нечитаем' }
   }
   if (!isUsablePrevManifest(m)) {

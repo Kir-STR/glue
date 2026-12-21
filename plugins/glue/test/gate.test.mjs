@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, mkdirSync, renameSync, symlinkSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { nativeDeliveryValid } from '../src/gate.mjs'
+import { nativeDeliveryValid, deliveryMode } from '../src/gate.mjs'
 import { runInit } from '../src/init.mjs'
 
 function tmp() { return mkdtempSync(join(tmpdir(), 'glue-gate-')) }
@@ -18,6 +18,17 @@ test('валидная нативная доставка → true', () => {
 test('нет манифеста → false', () => {
   const d = tmp()
   try { assert.equal(nativeDeliveryValid(d), false) } finally { rmSync(d, { recursive: true, force: true }) }
+})
+
+test('deliveryMode: native / fallback (манифест есть, доставка сломана) / uninitialized (манифеста нет)', () => {
+  const d = tmp()
+  try {
+    assert.equal(deliveryMode(d), 'uninitialized')
+    seed(d)
+    assert.equal(deliveryMode(d), 'native')
+    rmSync(join(d, 'CLAUDE.md'))
+    assert.equal(deliveryMode(d), 'fallback')
+  } finally { rmSync(d, { recursive: true, force: true }) }
 })
 
 test('правленый Claude-target (present, hash mismatch) → true (presence-gate)', () => {
