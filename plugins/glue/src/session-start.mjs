@@ -1,4 +1,4 @@
-import { readManifest, isUsablePrevManifest } from './manifest.mjs'
+import { readManifest, isUsablePrevManifest, manifestExists } from './manifest.mjs'
 import { nativeDeliveryValid } from './gate.mjs'
 import { resolveDependencies } from './resolve.mjs'
 import { buildTargets } from './plan.mjs'
@@ -14,7 +14,7 @@ function resolvedDefaults(registry) {
 //  - манифест usable (isUsablePrevManifest — наш формат и наш producerPack) + resolve успешно
 //    → его modules (в т.ч. [] → пусто);
 //  - id вне bundle registry (local/чужие) отфильтровываются до resolve — не «неразрешимо», выбор не сваливается в дефолты;
-//  - иначе (нет/corrupt/unsupported/foreign/неразрешимо) → resolved defaults. Никогда «все» неявно.
+//  - иначе (corrupt/unsupported/foreign/неразрешимо) → resolved defaults; без манифеста fallback не наступает. Никогда «все» неявно.
 //  Единый критерий «наш usable-манифест» по всему коду: хук не читает legacy/foreign-манифест
 //  как источник выбора (согласуется с «не читать legacy ради миграции», срез 2).
 function selectFallbackModules(projectDir, registry) {
@@ -31,8 +31,9 @@ function selectFallbackModules(projectDir, registry) {
 // systemMessage — UX-канал к пользователю на экран (Claude Code показывает его при exit 0,
 // отдельно от additionalContext, который идёт в контекст модели). stderr при exit 0 для
 // SessionStart игнорируется, поэтому диагностику непокрытия несёт systemMessage, не stderr.
-const SYS_FALLBACK = '⚠️ Glue плагин не инициализирован — в контекст введены временные guardrails-инструкции. Прочитать — попроси агента: «процитируй блок <glue>». Инициализация плагина Glue: /glue:init'
-const SYS_EMPTY = '⚠️ Glue плагин не инициализирован, модули не выбраны — контроль не применяется. Инициализация плагина Glue: /glue:init'
+const SYS_UNINIT = 'Glue в этом проекте не инициализирован — правила не подмешиваются. Доставить правила: /glue:init. Если Glue здесь не нужен — отключите плагин в /plugin.'
+const SYS_FALLBACK = '⚠️ Доставка Glue нарушена (нет файлов правил или манифест непригоден) — в контекст введены временные guardrails-инструкции. Прочитать — попроси агента: «процитируй блок <glue>». Проверить: /glue:status, восстановить: /glue:init'
+const SYS_EMPTY = '⚠️ Доставка Glue нарушена, модули не выбраны — контроль не применяется. Проверить: /glue:status, восстановить: /glue:init'
 
 function payload(additionalContext, systemMessage) {
   const out = { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext } }
@@ -46,6 +47,10 @@ export function runSessionStart(projectDir) {
     if (nativeDeliveryValid(projectDir)) {
       // Правила лежат нативно — ноль инъекции, ноль шума.
       return { stdout: '{}', stderr: '', exitCode: 0 }
+    }
+    // Манифеста нет — проект Glue не принимал: это не деградация доставки, правила не подмешиваем.
+    if (!manifestExists(projectDir)) {
+      return { stdout: JSON.stringify({ systemMessage: SYS_UNINIT }), stderr: '', exitCode: 0 }
     }
     const contract = loadContract(PLUGIN_ROOT)
     const registry = loadBundle(PLUGIN_ROOT, contract)

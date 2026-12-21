@@ -22,18 +22,29 @@ test('native валиден → stdout {} , stderr пусто, exit 0, диск 
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
 
-test('нет манифеста → fallback инжектит defaults (тела правил) + systemMessage пользователю', () => {
+test('нет манифеста (Glue не инициализирован) → без инъекции, только подсказка пользователю', () => {
   const d = tmp()
   try {
     const r = runSessionStart(d)
     assert.equal(r.exitCode, 0)
     const payload = JSON.parse(r.stdout)
-    const ctx = payload.hookSpecificOutput.additionalContext
-    assert.match(ctx, /<glue>/)
-    assert.match(ctx, /operator-gate|Operator gate/i) // дефолтный модуль operator-gate в инъекции
-    assert.match(payload.systemMessage, /не инициализирован/i) // UX-сообщение пользователю на экран
+    assert.equal(payload.hookSpecificOutput, undefined) // в контекст модели ничего не идёт
+    assert.match(payload.systemMessage, /не инициализирован/i) // подсказка пользователю на экран
     assert.match(payload.systemMessage, /\/glue:init/)
     assert.equal(r.stderr, '') // диагностику несёт systemMessage; stderr при exit 0 невидим
+    assert.deepEqual(snapshot(d), []) // read-only: ничего не записано
+  } finally { rmSync(d, { recursive: true, force: true }) }
+})
+
+test('нечитаемый манифест → fallback инжектит defaults (доставка сломана, а не отсутствует)', () => {
+  const d = tmp()
+  try {
+    mkdirSync(join(d, '.glue'), { recursive: true })
+    writeFileSync(join(d, '.glue/manifest.json'), '{ битый json', 'utf8')
+    const r = runSessionStart(d)
+    const payload = JSON.parse(r.stdout)
+    assert.match(payload.hookSpecificOutput.additionalContext, /Operator-gate/) // дефолтный модуль инжектирован
+    assert.match(payload.systemMessage, /\/glue:init/)
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
 

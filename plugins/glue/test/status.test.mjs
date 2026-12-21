@@ -37,13 +37,24 @@ test('чистая нативная доставка → mode native, пусты
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
 
-test('нет манифеста → fallback, reason missing-or-unreadable-manifest, не бросает', () => {
+test('нет манифеста → uninitialized, reason no-manifest, не бросает', () => {
   const d = tmp()
   try {
     const s = deliveryStatus(d)
-    assert.equal(s.mode, 'fallback')
-    assert.equal(s.reason, 'missing-or-unreadable-manifest')
+    assert.equal(s.mode, 'uninitialized') // как и хук: не fallback, ничего не подмешивается
+    assert.equal(s.reason, 'no-manifest')
     assert.deepEqual(s.engines, {})
+  } finally { rmSync(d, { recursive: true, force: true }) }
+})
+
+test('нечитаемый манифест → fallback, reason unreadable-manifest', () => {
+  const d = tmp()
+  try {
+    mkdirSync(join(d, '.glue'), { recursive: true })
+    writeFileSync(join(d, '.glue/manifest.json'), '{ битый json', 'utf8')
+    const s = deliveryStatus(d)
+    assert.equal(s.mode, 'fallback')
+    assert.equal(s.reason, 'unreadable-manifest')
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
 
