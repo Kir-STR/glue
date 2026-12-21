@@ -21,6 +21,10 @@ Requires Node.js 22 or newer on `PATH`: the commands and the hook run the plugin
 - `/glue:status` — reports whether installed files still match what Glue wrote: `missing`, `changed` (edited by hand), or `drift` (the plugin's template has changed since delivery, e.g. after an update).
 - `/glue:feedback` — drafts a GitHub issue about a Glue problem and files it after your confirmation.
 
+## Updating to 0.4.8
+
+In a project without `.glue/manifest.json` the `SessionStart` hook no longer injects the default rules: installing the plugin is not the same as adopting it. It shows a one-line hint instead — run `/glue:init`, or disable the plugin in that project. `/glue:status` reports such a project as `uninitialized`. Projects that ran `/glue:init` are unaffected.
+
 ## Updating to 0.4.7
 
 Rule templates no longer carry `globs`/`class` frontmatter: Claude Code reads only `paths` from a rule's frontmatter, and a rule without `paths` loads in every session. The `CLAUDE.md` template no longer lists the modules, since Claude Code loads `.claude/rules/` on its own; `AGENTS.md` and `GEMINI.md` keep the list. Several templates were also tightened. Files from earlier versions keep working.
@@ -37,7 +41,7 @@ Content hashes no longer depend on line endings (CRLF/LF). After the update, `/g
 - Native delivery: rule bodies in `.claude/rules/*.md` (Claude Code loads them on its own), with `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` as engine entry points; the last two list the rule files for engines that do not read `.claude/rules/`.
 - Adoption of existing rules (`/glue:adopt`) instead of overwriting them.
 - A delivery manifest with content hashes and per-module decisions, so `/glue:status` can detect missing, hand-edited, or outdated files.
-- A `SessionStart` hook that injects rule bodies into the agent's context while native delivery is not in place: before `/glue:init` (the default modules), or when `CLAUDE.md` or files under `.claude/rules/` go missing (the modules from the manifest). Hand edits do not switch it on.
+- A `SessionStart` hook that injects rule bodies into the agent's context when native delivery breaks: when `CLAUDE.md` or files under `.claude/rules/` go missing (the modules from the manifest), or the manifest is unreadable (the default modules). Hand edits do not switch it on. In a project where Glue was never initialized it injects nothing and only shows a one-line hint.
 - A feedback channel (`/glue:feedback`): Glue sends nothing on its own; a problem report becomes a public GitHub issue only after you approve its text.
 
 ## Planned
