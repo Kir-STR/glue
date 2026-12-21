@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2",
-  "deliveryId": "2026-12-21T11:37:17.944Z",
-  "completedAt": "2026-12-21T11:37:17.944Z",
+  "deliveryId": "2026-12-21T11:44:31.189Z",
+  "completedAt": "2026-12-21T11:44:31.189Z",
   "engines": [
     "claude",
     "codex",
@@ -103,7 +103,35 @@
       "packVersion": "0.4.7",
       "sourceTemplate": "operator-gate.md",
       "targetPath": ".claude/rules/operator-gate.md",
-      "writtenHash": "1b811364728a019a014d9b5a6539fec46c32a140d2c0bc22b88897efb8ac543a"
+      "writtenHash": "c59965ecd88a7f6b2b9e99907c478ceac592341010364cbbeab5ee88b9cb1d40"
+    },
+    {
+      "producerPack": "glue",
+      "packVersion": "0.4.7",
+      "sourceTemplate": "worktree-workflow.md",
+      "targetPath": ".claude/rules/worktree-workflow.md",
+      "writtenHash": "a30efcb07af7b5f3811fbd695bb2514b7e227f1cb57d45227be3b31c635061b8"
+    },
+    {
+      "producerPack": "glue",
+      "packVersion": "0.4.7",
+      "sourceTemplate": "pr-policy.md",
+      "targetPath": ".claude/rules/pr-policy.md",
+      "writtenHash": "647214d57f3983a9d5372438a76f2377288a0d60be677621cc590d75bad974bc"
+    },
+    {
+      "producerPack": "glue",
+      "packVersion": "0.4.7",
+      "sourceTemplate": "subagent-dispatch.md",
+      "targetPath": ".claude/rules/subagent-dispatch.md",
+      "writtenHash": "6a813e1499f073da7e1206a1b513de985aa40edc21ac7d50d0819043f4cf8412"
+    },
+    {
+      "producerPack": "glue",
+      "packVersion": "0.4.7",
+      "sourceTemplate": null,
+      "targetPath": ".claude/rules/review-loop.md",
+      "writtenHash": "c62be89ba7de809531a22d9e3b6d6a24175b057f8e192ea12732a87f5940d062"
     },
     {
       "producerPack": "glue",
@@ -115,37 +143,9 @@
     {
       "producerPack": "glue",
       "packVersion": "0.4.7",
-      "sourceTemplate": "worktree-workflow.md",
-      "targetPath": ".claude/rules/worktree-workflow.md",
-      "writtenHash": "975377e131674c36ccb5a0307cbb92048986bcdd6ad93b4b177fe1123ce0b2dc"
-    },
-    {
-      "producerPack": "glue",
-      "packVersion": "0.4.7",
       "sourceTemplate": "versioning.md",
       "targetPath": ".claude/rules/versioning.md",
       "writtenHash": "bdc2bb3dcd1e4ff81251db97c58822953f22b185ee752133f4fe70d8f80b2f4f"
-    },
-    {
-      "producerPack": "glue",
-      "packVersion": "0.4.7",
-      "sourceTemplate": "pr-policy.md",
-      "targetPath": ".claude/rules/pr-policy.md",
-      "writtenHash": "56d8a18b35df8cffcb2bef1d543dae960b69baff815f65fd7863cecaf10e6486"
-    },
-    {
-      "producerPack": "glue",
-      "packVersion": "0.4.7",
-      "sourceTemplate": "subagent-dispatch.md",
-      "targetPath": ".claude/rules/subagent-dispatch.md",
-      "writtenHash": "8d069a13d73232e66f88ea2ed96ad0a37dcdcd472d5e1c07953e2e911a48c880"
-    },
-    {
-      "producerPack": "glue",
-      "packVersion": "0.4.7",
-      "sourceTemplate": null,
-      "targetPath": ".claude/rules/review-loop.md",
-      "writtenHash": "704691237f20249ca3047239d699fcd618c1abc4307e3e6b5da4a5eda99902f0"
     },
     {
       "producerPack": "glue",

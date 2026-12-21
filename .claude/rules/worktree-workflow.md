@@ -10,7 +10,7 @@ Worktree — единица изолированной работы над ве�
 
 ## Инварианты
 
-- **Teardown — деструктивный класс.** Восстановление при сбое (`git push origin --delete`, удаление директории worktree, `git branch -D`, `reset --hard origin/main`) — report+STOP gate, отдельное подтверждение оператора. Удаление директории worktree может упереться в особенности ОС: длинные пути, осиротевшие процессы, cwd сессии внутри worktree.
+- **Teardown — деструктивный класс.** Восстановление при сбое (`git push origin --delete`, удаление директории worktree, `git branch -D`, `reset --hard origin/main`) — report+STOP gate, отдельное подтверждение оператора. Удаление может упереться в особенности ОС: длинные пути, осиротевшие процессы, cwd сессии внутри worktree.
 - **Subagent в worktree — проверка ветки до коммита.** `git -C "<worktree>" rev-parse --abbrev-ref HEAD` перед любым коммитом; коммит в `main` из worktree запрещён.
 
 ## Мелкие правки документов — исключение

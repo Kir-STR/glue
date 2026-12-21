@@ -23,9 +23,9 @@ Requires Node.js 22 or newer on `PATH`: the commands and the hook run the plugin
 
 ## Updating to 0.4.7
 
-Rule templates no longer carry `globs`/`class` frontmatter: Claude Code reads only `paths` and loads a rule without it in every session anyway. The `CLAUDE.md` template no longer lists the modules, since Claude Code loads `.claude/rules/` on its own; `AGENTS.md` and `GEMINI.md` keep the list. Several templates were also tightened (operator gate, worktree workflow, PR policy, review loop, subagent dispatch, safety and architectural-invariants scaffolds).
+Rule templates no longer carry `globs`/`class` frontmatter: Claude Code reads only `paths` from a rule's frontmatter, and a rule without `paths` loads in every session. The `CLAUDE.md` template no longer lists the modules, since Claude Code loads `.claude/rules/` on its own; `AGENTS.md` and `GEMINI.md` keep the list. Several templates were also tightened. Files from earlier versions keep working.
 
-After the update, `/glue:status` reports `drift` for files delivered from these templates. Files you have not edited since delivery are refreshed by running `/glue:init` again with the same selection; edited or tailored files go through `/glue:adopt`.
+After the update, `/glue:status` reports `drift` for files delivered from the changed templates; running `/glue:init` again with the same selection refreshes the ones you have not edited. Files you have edited show as `changed` and go through `/glue:adopt`. Tailored rules and instruction files written by `/glue:adopt` are not flagged at all: if your `CLAUDE.md` still has the module map ("Ниже — карта активных модулей"), remove it with `/glue:adopt`.
 
 ## Updating to 0.4.6
 
@@ -34,7 +34,7 @@ Content hashes no longer depend on line endings (CRLF/LF). After the update, `/g
 ## Available today
 
 - A library of modular rule modules, grouped (base discipline, git/PR workflow, subagent workflow, project governance).
-- Native delivery: rule bodies in `.claude/rules/*.md`, which Claude Code loads on its own, with `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` as engine entry points; `AGENTS.md` and `GEMINI.md` list the rule files for engines that do not read `.claude/rules/`.
+- Native delivery: rule bodies in `.claude/rules/*.md` (Claude Code loads them on its own), with `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` as engine entry points; the last two list the rule files for engines that do not read `.claude/rules/`.
 - Adoption of existing rules (`/glue:adopt`) instead of overwriting them.
 - A delivery manifest with content hashes and per-module decisions, so `/glue:status` can detect missing, hand-edited, or outdated files.
 - A `SessionStart` hook that injects rule bodies into the agent's context while native delivery is not in place: before `/glue:init` (the default modules), or when `CLAUDE.md` or files under `.claude/rules/` go missing (the modules from the manifest). Hand edits do not switch it on.
