@@ -1,5 +1,5 @@
-import { readManifest, isUsablePrevManifest, manifestExists } from './manifest.mjs'
-import { nativeDeliveryValid } from './gate.mjs'
+import { readManifest, isUsablePrevManifest } from './manifest.mjs'
+import { deliveryMode } from './gate.mjs'
 import { resolveDependencies } from './resolve.mjs'
 import { buildTargets } from './plan.mjs'
 import { loadContract, loadBundle, PLUGIN_ROOT } from './bundle.mjs'
@@ -14,7 +14,7 @@ function resolvedDefaults(registry) {
 //  - манифест usable (isUsablePrevManifest — наш формат и наш producerPack) + resolve успешно
 //    → его modules (в т.ч. [] → пусто);
 //  - id вне bundle registry (local/чужие) отфильтровываются до resolve — не «неразрешимо», выбор не сваливается в дефолты;
-//  - иначе (corrupt/unsupported/foreign/неразрешимо) → resolved defaults; без манифеста fallback не наступает. Никогда «все» неявно.
+//  - иначе (corrupt/unsupported/foreign/неразрешимо) → resolved defaults. Никогда «все» неявно.
 //  Единый критерий «наш usable-манифест» по всему коду: хук не читает legacy/foreign-манифест
 //  как источник выбора (согласуется с «не читать legacy ради миграции», срез 2).
 function selectFallbackModules(projectDir, registry) {
@@ -44,12 +44,12 @@ function payload(additionalContext, systemMessage) {
 // Тестируемое ядро SessionStart-хука. Read-only (ничего не пишет в проект). exit 0 всегда.
 export function runSessionStart(projectDir) {
   try {
-    if (nativeDeliveryValid(projectDir)) {
+    const mode = deliveryMode(projectDir)
+    if (mode === 'native') {
       // Правила лежат нативно — ноль инъекции, ноль шума.
       return { stdout: '{}', stderr: '', exitCode: 0 }
     }
-    // Манифеста нет — проект Glue не принимал: это не деградация доставки, правила не подмешиваем.
-    if (!manifestExists(projectDir)) {
+    if (mode === 'uninitialized') {
       return { stdout: JSON.stringify({ systemMessage: SYS_UNINIT }), stderr: '', exitCode: 0 }
     }
     const contract = loadContract(PLUGIN_ROOT)

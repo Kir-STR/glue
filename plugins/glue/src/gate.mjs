@@ -1,5 +1,5 @@
 import { statSync } from 'node:fs'
-import { readManifest, isUsablePrevManifest } from './manifest.mjs'
+import { readManifest, isUsablePrevManifest, manifestExists } from './manifest.mjs'
 import { safeTargetPath } from './paths.mjs'
 
 // Обязательный Claude-target: корневой CLAUDE.md либо файл под .claude/rules/.
@@ -39,4 +39,12 @@ export function nativeDeliveryValid(projectDir) {
   } catch {
     return false
   }
+}
+
+// Режим доставки — единый источник для SessionStart-хука и `status`: native (обязательные
+// файлы на месте), fallback (манифест есть, доставка сломана), uninitialized (манифеста нет —
+// Glue в проекте не принимали; это не деградация, правила не подмешиваются).
+export function deliveryMode(projectDir) {
+  if (nativeDeliveryValid(projectDir)) return 'native'
+  return manifestExists(projectDir) ? 'fallback' : 'uninitialized'
 }

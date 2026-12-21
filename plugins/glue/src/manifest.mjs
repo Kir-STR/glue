@@ -16,10 +16,9 @@ export function manifestExists(projectDir) {
 
 // Сырой ридер: отсутствует → null; битый JSON → null (не crash).
 export function readManifest(projectDir) {
-  const p = rel(projectDir)
-  if (!existsSync(p)) return null
+  if (!manifestExists(projectDir)) return null
   try {
-    return JSON.parse(readFileSync(p, 'utf8'))
+    return JSON.parse(readFileSync(rel(projectDir), 'utf8'))
   } catch {
     return null
   }
