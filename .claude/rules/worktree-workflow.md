@@ -1,8 +1,3 @@
----
-globs: "**/*"
-class: discipline
----
-
 # Worktree workflow — изоляция в git worktrees
 
 Worktree — единица изолированной работы над веткой (фича, багфикс, эксперимент). Одна ветка = один worktree = один PR.
@@ -11,16 +6,12 @@ Worktree — единица изолированной работы над ве�
 
 - **Расположение:** `.claude/worktrees/<branch>/` (директория в `.gitignore`).
 - **Именование веток (ASCII):** `feat-<slug>` — новая фича; `fix-<slug>` — багфикс; `task-<slug>` — мелкая задача; `infra-<slug>` — инфраструктурный срез.
-- Ветки от `main`, merge через PR.
+- Ветки от свежего `main` (`git pull --ff-only` перед `git worktree add`), merge через PR.
 
-## Инварианты (не уезжают в runbook)
+## Инварианты
 
-- **Teardown — деструктивный класс.** Восстановление при сбое (`git push origin --delete`, удаление директории worktree, `git branch -D`, `reset --hard origin/main`) — report+STOP gate, отдельное подтверждение оператора. Полная процедура (особенности ОС: длинные пути, осиротевшие процессы, блокировка cwd сессии) — в runbook проекта.
+- **Teardown — деструктивный класс.** Восстановление при сбое (`git push origin --delete`, удаление директории worktree, `git branch -D`, `reset --hard origin/main`) — report+STOP gate, отдельное подтверждение оператора. Удаление директории worktree может упереться в особенности ОС: длинные пути, осиротевшие процессы, cwd сессии внутри worktree.
 - **Subagent в worktree — проверка ветки до коммита.** `git -C "<worktree>" rev-parse --abbrev-ref HEAD` перед любым коммитом; коммит в `main` из worktree запрещён.
-
-## Процедуры (read-on-demand)
-
-Подробности создания (`git worktree add` + `pull --ff-only`), direct-to-main commit ordering, cwd-дисциплина инструмента оболочки, артефакты фичи в worktree, merge через `gh`, teardown с учётом ОС, subagent dispatch внутри worktree — в runbook проекта или вашем planning/worktree skill (или эквиваленте).
 
 ## Мелкие правки документов — исключение
 
