@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2",
-  "deliveryId": "2026-12-21T11:44:31.189Z",
-  "completedAt": "2026-12-21T11:44:31.189Z",
+  "deliveryId": "2026-12-21T12:56:22.532Z",
+  "completedAt": "2026-12-21T12:56:22.532Z",
   "engines": [
     "claude",
     "codex",
@@ -100,91 +100,91 @@
   "files": [
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
+      "sourceTemplate": null,
+      "targetPath": ".claude/rules/safety.md",
+      "writtenHash": "3a53a95c1ba8f545bc543d7434ee1bd5c82a103ac12c7804e77bc4a4274da601"
+    },
+    {
+      "producerPack": "glue",
+      "packVersion": "0.4.8",
       "sourceTemplate": "operator-gate.md",
       "targetPath": ".claude/rules/operator-gate.md",
       "writtenHash": "c59965ecd88a7f6b2b9e99907c478ceac592341010364cbbeab5ee88b9cb1d40"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": "worktree-workflow.md",
       "targetPath": ".claude/rules/worktree-workflow.md",
       "writtenHash": "a30efcb07af7b5f3811fbd695bb2514b7e227f1cb57d45227be3b31c635061b8"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": "pr-policy.md",
       "targetPath": ".claude/rules/pr-policy.md",
       "writtenHash": "647214d57f3983a9d5372438a76f2377288a0d60be677621cc590d75bad974bc"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": "subagent-dispatch.md",
       "targetPath": ".claude/rules/subagent-dispatch.md",
       "writtenHash": "6a813e1499f073da7e1206a1b513de985aa40edc21ac7d50d0819043f4cf8412"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": ".claude/rules/review-loop.md",
       "writtenHash": "c62be89ba7de809531a22d9e3b6d6a24175b057f8e192ea12732a87f5940d062"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": "secret-hygiene.md",
       "targetPath": ".claude/rules/secret-hygiene.md",
       "writtenHash": "d25609b276883322a6488d427ed90348e193916d0e58535f57ec74dcbaa582a7"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": "versioning.md",
       "targetPath": ".claude/rules/versioning.md",
       "writtenHash": "bdc2bb3dcd1e4ff81251db97c58822953f22b185ee752133f4fe70d8f80b2f4f"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": ".claude/rules/architectural-invariants.md",
       "writtenHash": "589b0bb4be3ac830e9a150e024bc2ed9590e30e525a5722f56090811c26e3360"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
-      "sourceTemplate": null,
-      "targetPath": ".claude/rules/safety.md",
-      "writtenHash": "db4b5c410a6a0541a45f6771f9f95b1469b6bae3fa057d57f76218cba5d669ce"
-    },
-    {
-      "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": ".claude/rules/glossary.md",
       "writtenHash": "9961df193ec2ba3bb731581b4ffa1541c1186eb885c6e6ba0e1fd68005222790"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": "CLAUDE.md",
       "writtenHash": "ac2f46cc652a143c257b3399b921da76145386f83d1d22c3e5d47ef5b3d5943f"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": "AGENTS.md",
       "writtenHash": "f64e8966d2e94b6471fcaa7a084bdd8cf68ab2e859ba385e129d1b5f4afbc4d1"
     },
     {
       "producerPack": "glue",
-      "packVersion": "0.4.7",
+      "packVersion": "0.4.8",
       "sourceTemplate": null,
       "targetPath": "GEMINI.md",
       "writtenHash": "eb18841a424a6f6ab3cabe9edfc2f5808f5e1c2c99d4378232616d7beae8084c"
